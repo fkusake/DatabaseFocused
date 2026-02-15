@@ -1,0 +1,30 @@
+Database-Focused Assignment :
+
+(Note : Install Node Modules)
+
+1 - Database schema explanation 
+
+Supplier Schema 
+--_id = Which uniquly identifies a Supplier in the Database
+--name = Name of the Supplier is set to required (handles empty and spaced strings)
+--city = City of the Supplier is set to required (handles empty and spaced strings)
+
+Inventory Schema
+--_id = which uniquly identifies a Inventory in the Database
+--supplierID = ID of the valid supplier present in the supplier collection (with one Supplier and many inventory relation)
+--productName = Name of the product is set to required (handles empty and spaced strings)
+--price = price is validated to greater than zero is allowed.
+--quantity = quantity is validated to greater than or equal to zero is allowed.
+
+2 - Why choose No-SQL
+
+--To Handle unstructure data from the suppliers (if any) as No-sql handles better because its flexible.
+--Its faster with  large datasets compared to MySql, So if my suppliers grow then data grows.
+--If Suppliers increases i need to scale my application, so No-SQL is very good at horizontal scaling.
+
+3 - One indexing or optimization suggestion
+--Use indexing for only read operations as it increases optimization by INDEXSCAN rather then COLLSCAN, and reduces CPU usage, sorting optimization
+--Avoid using it on write operations and avoid over indexing
+--Try to paginate inventory of the suppliers for optimized response
+--Try to use select or projection to project only required fields
+--Avoid Race condition use atomic operators.
